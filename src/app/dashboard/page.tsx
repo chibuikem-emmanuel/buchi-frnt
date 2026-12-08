@@ -46,28 +46,53 @@ export default function UserDashboardPage() {
   // const [fullName, setFullName] = useState('');
   // const [newPassword, setNewPassword] = useState('');
   // const [usdtTrc20Address, setUsdtTrc20Address] = useState('');
-
-// 6 Official Dynamic Wallet Addresses Mapping + Account Balance Reinvestment
-  const WALLET_ADDRESSES: Record<string, string> = {
-    "Account Balance": "INTERNAL_BALANCE", // Allows reinvesting directly from spendable cash
-    "USDT TRC20": "TMcT4UFoboPgesRsg199upU7XU8cH6SeyC",
-    "USDT ERC20": "0x71C3b8e21A9f4E5d6C8b0aF3e2D1c9B8a7F6e5D4",
-    "Bitcoin": "bc1qzvxyd9542kl43lwl6ldfw4wals4cg67xwa9v9f",
-    "Ethereum": "0xd6025fDB7Ab5BE476312735eb0eAd34dd5d2396F",
-    "BnB": "0xd6025fDB7Ab5BE476312735eb0eAd34dd5d2396F",
-    "USDT Bep20": "0xd6025fDB7Ab5BE476312735eb0eAd34dd5d2396F",
-  };
-
-  const activeWalletAddress = WALLET_ADDRESSES[depositMethod] || WALLET_ADDRESSES["USDT TRC20"];
-
-
-const [fullName, setFullName] = useState(user?.full_name || '');
-const [newPassword, setNewPassword] = useState('');
 const [btcAddress, setBtcAddress] = useState(user?.btc_address || '');
 const [usdtTrc20Address, setUsdtTrc20Address] = useState(user?.usdt_trc20 || '');
 const [usdtErc20Address, setUsdtErc20Address] = useState(user?.usdt_erc20 || '');
 const [ethAddress, setEthAddress] = useState(user?.eth_address || '');
 const [bnbAddress, setBnbAddress] = useState(user?.bnb_address || '');
+const [selectedGatewayKey, setSelectedGatewayKey] = useState<string>('usdt_trc20');
+
+const gatewayOptions = [
+  {
+    key: 'btc',
+    label: 'Bitcoin (BTC)',
+    placeholder: 'BTC Wallet Address',
+    value: btcAddress,
+    setter: setBtcAddress,
+  },
+  {
+    key: 'usdt_trc20',
+    label: 'USDT TRC20',
+    placeholder: 'TRC20 Wallet Address',
+    value: usdtTrc20Address,
+    setter: setUsdtTrc20Address,
+  },
+  {
+    key: 'usdt_erc20',
+    label: 'USDT ERC20',
+    placeholder: 'ERC20 Wallet Address',
+    value: usdtErc20Address,
+    setter: setUsdtErc20Address,
+  },
+  {
+    key: 'eth',
+    label: 'Ethereum (ETH)',
+    placeholder: 'ETH Wallet Address',
+    value: ethAddress,
+    setter: setEthAddress,
+  },
+  {
+    key: 'bnb',
+    label: 'BNB',
+    placeholder: 'BNB Wallet Address',
+    value: bnbAddress,
+    setter: setBnbAddress,
+  },
+];
+
+const activeGateway =
+  gatewayOptions.find((g) => g.key === selectedGatewayKey) || gatewayOptions[1];
 
 const handleSaveAccount = async () => {
   try {
@@ -94,6 +119,34 @@ const handleSaveAccount = async () => {
     alert(err.message || 'Error updating account.');
   }
 };
+
+// const [selectedGatewayKey, setSelectedGatewayKey] = useState<string>('usdt_trc20');
+// const activeGateway =
+//   gatewayOptions.find((g) => g.key === selectedGatewayKey) || gatewayOptions[1];
+
+// 6 Official Dynamic Wallet Addresses Mapping + Account Balance Reinvestment
+  const WALLET_ADDRESSES: Record<string, string> = {
+    "Account Balance": "INTERNAL_BALANCE", // Allows reinvesting directly from spendable cash
+    "USDT TRC20": "TMcT4UFoboPgesRsg199upU7XU8cH6SeyC",
+    "USDT ERC20": "0x71C3b8e21A9f4E5d6C8b0aF3e2D1c9B8a7F6e5D4",
+    "Bitcoin": "bc1qzvxyd9542kl43lwl6ldfw4wals4cg67xwa9v9f",
+    "Ethereum": "0xd6025fDB7Ab5BE476312735eb0eAd34dd5d2396F",
+    "BnB": "0xd6025fDB7Ab5BE476312735eb0eAd34dd5d2396F",
+    "USDT Bep20": "0xd6025fDB7Ab5BE476312735eb0eAd34dd5d2396F",
+  };
+
+  const activeWalletAddress = WALLET_ADDRESSES[depositMethod] || WALLET_ADDRESSES["USDT TRC20"];
+
+
+const [fullName, setFullName] = useState(user?.full_name || '');
+const [newPassword, setNewPassword] = useState('');
+// const [btcAddress, setBtcAddress] = useState(user?.btc_address || '');
+// const [usdtTrc20Address, setUsdtTrc20Address] = useState(user?.usdt_trc20 || '');
+// const [usdtErc20Address, setUsdtErc20Address] = useState(user?.usdt_erc20 || '');
+// const [ethAddress, setEthAddress] = useState(user?.eth_address || '');
+// const [bnbAddress, setBnbAddress] = useState(user?.bnb_address || '');
+
+
 
 
 const handleCopyWallet = () => {
@@ -1091,58 +1144,28 @@ if (depositStep === 2) {
                     />
                   </div>
                   <div>
-                    <label className="block text-gray-400 mb-1">Your Bitcoin (BTC) Address:</label>
-                    <input
-                      type="text"
-                      value={btcAddress}
-                      onChange={(e) => setBtcAddress(e.target.value)}
-                      className="w-full bg-[#111827] border border-gray-700 rounded p-2 text-white notranslate"
-                      translate="no"
-                      placeholder="BTC Wallet Address"
-                    />
+                    <label className="block text-gray-400 mb-1">Select Payment Gateway:</label>
+                    <select
+                      value={selectedGatewayKey}
+                      onChange={(e) => setSelectedGatewayKey(e.target.value)}
+                      className="w-full bg-[#111827] border border-gray-700 rounded p-2 text-white"
+                    >
+                      {gatewayOptions.map((gw) => (
+                        <option key={gw.key} value={gw.key}>
+                          {gw.label}
+                        </option>
+                      ))}
+                    </select>
                   </div>
                   <div>
-                    <label className="block text-gray-400 mb-1">Your USDT TRC20 Address:</label>
+                    <label className="block text-gray-400 mb-1">Your {activeGateway.label} Address:</label>
                     <input
                       type="text"
-                      value={usdtTrc20Address}
-                      onChange={(e) => setUsdtTrc20Address(e.target.value)}
+                      value={activeGateway.value}
+                      onChange={(e) => activeGateway.setter(e.target.value)}
                       className="w-full bg-[#111827] border border-gray-700 rounded p-2 text-white notranslate"
                       translate="no"
-                      placeholder="TRC20 Wallet Address"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-gray-400 mb-1">Your USDT ERC20 Address:</label>
-                    <input
-                      type="text"
-                      value={usdtErc20Address}
-                      onChange={(e) => setUsdtErc20Address(e.target.value)}
-                      className="w-full bg-[#111827] border border-gray-700 rounded p-2 text-white notranslate"
-                      translate="no"
-                      placeholder="ERC20 Wallet Address"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-gray-400 mb-1">Your Ethereum (ETH) Address:</label>
-                    <input
-                      type="text"
-                      value={ethAddress}
-                      onChange={(e) => setEthAddress(e.target.value)}
-                      className="w-full bg-[#111827] border border-gray-700 rounded p-2 text-white notranslate"
-                      translate="no"
-                      placeholder="ETH Wallet Address"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-gray-400 mb-1">Your BNB Address:</label>
-                    <input
-                      type="text"
-                      value={bnbAddress}
-                      onChange={(e) => setBnbAddress(e.target.value)}
-                      className="w-full bg-[#111827] border border-gray-700 rounded p-2 text-white notranslate"
-                      translate="no"
-                      placeholder="BNB Wallet Address"
+                      placeholder={activeGateway.placeholder}
                     />
                   </div>
                   <button
@@ -1156,7 +1179,6 @@ if (depositStep === 2) {
               </div>
             </div>
           )}
-
           {/* TRANSACTIONS HISTORY MODULE */}
           {activeTab === 'transactions' && (
             <div className="space-y-4">
