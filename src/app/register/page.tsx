@@ -5,79 +5,6 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { User, Mail, Lock, Phone, Globe, Wallet, Eye, EyeOff, Share2 } from 'lucide-react';
 import { registerUser } from '@/lib/api';
 
-
-
-  const COUNTRIES = [
-  'United States',
-  'United Kingdom',
-  'Canada',
-  'Australia',
-  'Germany',
-  'Nigeria',
-  'France',
-
-  // Persian & Central Asian
-  'Iran',
-  'Afghanistan',
-  'Tajikistan',
-  'Uzbekistan',
-  'Kazakhstan',
-  'Kyrgyzstan',
-  'Turkmenistan',
-
-  // East & Southeast Asia
-  'China',
-  'Japan',
-  'South Korea',
-  'North Korea',
-  'Taiwan',
-  'Hong Kong',
-  'Mongolia',
-  'Singapore',
-  'Malaysia',
-  'Thailand',
-  'Vietnam',
-  'Indonesia',
-  'Philippines',
-  'Cambodia',
-  'Laos',
-  'Myanmar',
-  'Brunei',
-  'Timor-Leste',
-
-  // South Asia
-  'India',
-  'Pakistan',
-  'Bangladesh',
-  'Sri Lanka',
-  'Nepal',
-  'Bhutan',
-  'Maldives',
-
-  // Middle East / West Asia
-  'United Arab Emirates',
-  'Saudi Arabia',
-  'Qatar',
-  'Kuwait',
-  'Bahrain',
-  'Oman',
-  'Turkey',
-  'Iraq',
-  'Jordan',
-  'Lebanon',
-  'Israel',
-  'Palestine',
-  'Syria',
-  'Yemen',
-  'Cyprus',
-  'Armenia',
-  'Azerbaijan',
-  'Georgia',
-];
-
-
-
-
 function RegisterForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -91,9 +18,6 @@ function RegisterForm() {
     country: 'United States',
     usdtAddress: '',
   });
-
-
-
 
   const [referredBy, setReferredBy] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -267,26 +191,90 @@ function RegisterForm() {
             </div>
 
 {/* Country Selection */}
-<div>
-  <label className="block text-xs font-semibold text-gray-300 uppercase tracking-wide mb-1">
-    Country Selection
-  </label>
-  <div className="relative">
-    <Globe className="absolute left-3 top-2.5 text-gray-500" size={16} />
-    <select
-      name="country"
-      value={formData.country}
-      onChange={handleChange}
-      className="w-full bg-[#111827] border border-gray-700 rounded-lg pl-9 pr-4 py-2 text-sm text-white focus:outline-none focus:border-blue-500"
-    >
-      {COUNTRIES.map((country) => (
-        <option key={country} value={country}>
-          {country}
-        </option>
-      ))}
-    </select>
-  </div>
-</div>
+            <div>
+              <label className="block text-xs font-semibold text-gray-300 uppercase tracking-wide mb-1">Country Selection</label>
+              <div className="relative">
+                <Globe className="absolute left-3 top-2.5 text-gray-500" size={16} />
+                <select
+                  name="country"
+                  value={formData.country}
+                  onChange={handleChange}
+                  className="w-full bg-[#111827] border border-gray-700 rounded-lg pl-9 pr-4 py-2 text-sm text-white focus:outline-none focus:border-blue-500"
+                >
+                  <option value="United States">United States</option>
+                  <option value="United Kingdom">United Kingdom</option>
+                  <option value="Canada">Canada</option>
+                  <option value="Australia">Australia</option>
+                  <option value="Germany">Germany</option>
+                  <option value="Nigeria">Nigeria</option>
+                  <option value="France">France</option>
+
+                  {/* Persian & Central Asia */}
+                  <option value="Iran">Iran (Persia)</option>
+                  <option value="Afghanistan">Afghanistan</option>
+                  <option value="Tajikistan">Tajikistan</option>
+                  <option value="Kurdistan">Kurdistan</option>
+                  <option value="Uzbekistan">Uzbekistan</option>
+                  <option value="Kazakhstan">Kazakhstan</option>
+                  <option value="Kyrgyzstan">Kyrgyzstan</option>
+                  <option value="Turkmenistan">Turkmenistan</option>
+
+                  {/* Middle East / West Asia */}
+                  <option value="United Arab Emirates">United Arab Emirates</option>
+                  <option value="Saudi Arabia">Saudi Arabia</option>
+                  <option value="Qatar">Qatar</option>
+                  <option value="Kuwait">Kuwait</option>
+                  <option value="Bahrain">Bahrain</option>
+                  <option value="Oman">Oman</option>
+                  <option value="Turkey">Turkey</option>
+                  <option value="Iraq">Iraq</option>
+                  <option value="Jordan">Jordan</option>
+                  <option value="Lebanon">Lebanon</option>
+                  <option value="Israel">Israel</option>
+                  <option value="Palestine">Palestine</option>
+                  <option value="Syria">Syria</option>
+                  <option value="Yemen">Yemen</option>
+                  <option value="Cyprus">Cyprus</option>
+                  <option value="Armenia">Armenia</option>
+                  <option value="Azerbaijan">Azerbaijan</option>
+                  <option value="Georgia">Georgia</option>
+
+                  {/* South Asia */}
+                  <option value="India">India</option>
+                  <option value="Pakistan">Pakistan</option>
+                  <option value="Bangladesh">Bangladesh</option>
+                  <option value="Sri Lanka">Sri Lanka</option>
+                  <option value="Nepal">Nepal</option>
+                  <option value="Bhutan">Bhutan</option>
+                  <option value="Maldives">Maldives</option>
+
+                  {/* East Asia */}
+                  <option value="China">China</option>
+                  <option value="Japan">Japan</option>
+                  <option value="South Korea">South Korea</option>
+                  <option value="North Korea">North Korea</option>
+                  <option value="Taiwan">Taiwan</option>
+                  <option value="Hong Kong">Hong Kong</option>
+                  <option value="Macau">Macau</option>
+                  <option value="Mongolia">Mongolia</option>
+
+                  {/* Southeast Asia */}
+                  <option value="Singapore">Singapore</option>
+                  <option value="Malaysia">Malaysia</option>
+                  <option value="Thailand">Thailand</option>
+                  <option value="Vietnam">Vietnam</option>
+                  <option value="Indonesia">Indonesia</option>
+                  <option value="Philippines">Philippines</option>
+                  <option value="Cambodia">Cambodia</option>
+                  <option value="Laos">Laos</option>
+                  <option value="Myanmar">Myanmar (Burma)</option>
+                  <option value="Brunei">Brunei</option>
+                  <option value="Timor-Leste">Timor-Leste</option>
+                </select>
+              </div>
+            </div>
+
+          </div>
 
           {/* Optional Payment Wallet Section */}
           <div className="pt-3 border-t border-gray-800 space-y-3">
