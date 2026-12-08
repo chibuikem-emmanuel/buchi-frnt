@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { apiRequest } from '@/lib/api'; // Adjust path if needed
+import { apiRequest } from '@/lib/api';
 
 interface WithdrawalDetailPageProps {
   withdrawalId: number;
@@ -19,7 +19,7 @@ export default function WithdrawalDetailPage({ withdrawalId, onBack, onActionCom
         const res = await apiRequest(`/admin/withdrawals/${withdrawalId}/`, {
           method: 'GET',
         });
-        
+
         if (!res.ok) throw new Error('Failed to load withdrawal details.');
         const data = await res.json();
         setWithdrawal(data);
@@ -41,7 +41,7 @@ export default function WithdrawalDetailPage({ withdrawalId, onBack, onActionCom
       });
 
       if (!res.ok) throw new Error('Failed to process withdrawal action.');
-      
+
       const newStatus = actionType === 'approve' ? 'APPROVED' : 'REJECTED';
       alert(`Withdrawal request successfully ${actionType}d!`);
       onActionComplete(withdrawalId, newStatus);
@@ -55,6 +55,16 @@ export default function WithdrawalDetailPage({ withdrawalId, onBack, onActionCom
   if (loading) return <div className="text-gray-400 p-6 text-xs font-mono">Loading transaction details...</div>;
   if (error) return <div className="text-red-400 p-6 text-xs font-mono">Error: {error}</div>;
   if (!withdrawal) return <div className="text-gray-400 p-6 text-xs font-mono">Request not found.</div>;
+
+  const displayWallet =
+    withdrawal.wallet_address && withdrawal.wallet_address !== 'N/A'
+      ? withdrawal.wallet_address
+      : 'Not Registered / Not Provided';
+
+  const displayTxId =
+    withdrawal.transaction_id && withdrawal.transaction_id !== 'N/A'
+      ? withdrawal.transaction_id
+      : 'Not Provided / Pending Broadcast';
 
   return (
     <div className="space-y-6 max-w-2xl mx-auto p-4 text-xs">
@@ -104,15 +114,14 @@ export default function WithdrawalDetailPage({ withdrawalId, onBack, onActionCom
         <div className="space-y-1 border-b border-gray-800 pb-4">
           <span className="text-gray-400 block">Destination Wallet Address</span>
           <div className="bg-[#111827] p-2 rounded border border-gray-700 text-gray-200 font-mono break-all">
-            {withdrawal.wallet_address}
+            {displayWallet}
           </div>
         </div>
 
-        {/* Transaction ID / Hash Field */}
         <div className="space-y-1 border-b border-gray-800 pb-4">
           <span className="text-gray-400 block">Transaction ID / Hash</span>
           <div className="bg-[#111827] p-2 rounded border border-gray-700 text-gray-200 font-mono break-all">
-            {withdrawal.transaction_id || 'Not Provided / Pending Broadcast'}
+            {displayTxId}
           </div>
         </div>
 
