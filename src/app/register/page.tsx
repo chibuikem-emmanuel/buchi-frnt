@@ -5,19 +5,6 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { User, Mail, Lock, Phone, Globe, Wallet, Eye, EyeOff, Share2 } from 'lucide-react';
 import { registerUser } from '@/lib/api';
 
-function RegisterForm() {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-
-  const [formData, setFormData] = useState({
-    fullName: '',
-    email: '',
-    password: '',
-    confirmPassword: '',
-    phone: '',
-    country: 'United States',
-    usdtAddress: '',
-  });
 
 
   const COUNTRIES = [
@@ -87,6 +74,26 @@ function RegisterForm() {
   'Azerbaijan',
   'Georgia',
 ];
+
+
+
+
+function RegisterForm() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  const [formData, setFormData] = useState({
+    fullName: '',
+    email: '',
+    password: '',
+    confirmPassword: '',
+    phone: '',
+    country: 'United States',
+    usdtAddress: '',
+  });
+
+
+
 
   const [referredBy, setReferredBy] = useState('');
   const [showPassword, setShowPassword] = useState(false);
