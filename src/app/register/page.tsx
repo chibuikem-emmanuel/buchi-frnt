@@ -19,6 +19,75 @@ function RegisterForm() {
     usdtAddress: '',
   });
 
+
+  const COUNTRIES = [
+  'United States',
+  'United Kingdom',
+  'Canada',
+  'Australia',
+  'Germany',
+  'Nigeria',
+  'France',
+
+  // Persian & Central Asian
+  'Iran',
+  'Afghanistan',
+  'Tajikistan',
+  'Uzbekistan',
+  'Kazakhstan',
+  'Kyrgyzstan',
+  'Turkmenistan',
+
+  // East & Southeast Asia
+  'China',
+  'Japan',
+  'South Korea',
+  'North Korea',
+  'Taiwan',
+  'Hong Kong',
+  'Mongolia',
+  'Singapore',
+  'Malaysia',
+  'Thailand',
+  'Vietnam',
+  'Indonesia',
+  'Philippines',
+  'Cambodia',
+  'Laos',
+  'Myanmar',
+  'Brunei',
+  'Timor-Leste',
+
+  // South Asia
+  'India',
+  'Pakistan',
+  'Bangladesh',
+  'Sri Lanka',
+  'Nepal',
+  'Bhutan',
+  'Maldives',
+
+  // Middle East / West Asia
+  'United Arab Emirates',
+  'Saudi Arabia',
+  'Qatar',
+  'Kuwait',
+  'Bahrain',
+  'Oman',
+  'Turkey',
+  'Iraq',
+  'Jordan',
+  'Lebanon',
+  'Israel',
+  'Palestine',
+  'Syria',
+  'Yemen',
+  'Cyprus',
+  'Armenia',
+  'Azerbaijan',
+  'Georgia',
+];
+
   const [referredBy, setReferredBy] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -190,29 +259,27 @@ function RegisterForm() {
               </div>
             </div>
 
-            {/* Country Selection */}
-            <div>
-              <label className="block text-xs font-semibold text-gray-300 uppercase tracking-wide mb-1">Country Selection</label>
-              <div className="relative">
-                <Globe className="absolute left-3 top-2.5 text-gray-500" size={16} />
-                <select
-                  name="country"
-                  value={formData.country}
-                  onChange={handleChange}
-                  className="w-full bg-[#111827] border border-gray-700 rounded-lg pl-9 pr-4 py-2 text-sm text-white focus:outline-none focus:border-blue-500"
-                >
-                  <option value="United States">United States</option>
-                  <option value="United Kingdom">United Kingdom</option>
-                  <option value="Canada">Canada</option>
-                  <option value="Australia">Australia</option>
-                  <option value="Germany">Germany</option>
-                  <option value="Nigeria">Nigeria</option>
-                  <option value="France">France</option>
-                </select>
-              </div>
-            </div>
-
-          </div>
+{/* Country Selection */}
+<div>
+  <label className="block text-xs font-semibold text-gray-300 uppercase tracking-wide mb-1">
+    Country Selection
+  </label>
+  <div className="relative">
+    <Globe className="absolute left-3 top-2.5 text-gray-500" size={16} />
+    <select
+      name="country"
+      value={formData.country}
+      onChange={handleChange}
+      className="w-full bg-[#111827] border border-gray-700 rounded-lg pl-9 pr-4 py-2 text-sm text-white focus:outline-none focus:border-blue-500"
+    >
+      {COUNTRIES.map((country) => (
+        <option key={country} value={country}>
+          {country}
+        </option>
+      ))}
+    </select>
+  </div>
+</div>
 
           {/* Optional Payment Wallet Section */}
           <div className="pt-3 border-t border-gray-800 space-y-3">
