@@ -10,6 +10,7 @@ import {
   fetchUserProfile, 
   createWithdrawal, 
   fetchUserTransactions,
+  updateUserProfile
 } from '@/lib/api';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://buchi-bck.onrender.com/api';
@@ -42,9 +43,9 @@ export default function UserDashboardPage() {
   const [withdrawMethod, setWithdrawMethod] = useState('USDT TRC20');
 
   // Edit Account Form States
-  const [fullName, setFullName] = useState('');
-  const [newPassword, setNewPassword] = useState('');
-  const [usdtTrc20Address, setUsdtTrc20Address] = useState('');
+  // const [fullName, setFullName] = useState('');
+  // const [newPassword, setNewPassword] = useState('');
+  // const [usdtTrc20Address, setUsdtTrc20Address] = useState('');
 
 // 6 Official Dynamic Wallet Addresses Mapping + Account Balance Reinvestment
   const WALLET_ADDRESSES: Record<string, string> = {
@@ -60,6 +61,39 @@ export default function UserDashboardPage() {
   const activeWalletAddress = WALLET_ADDRESSES[depositMethod] || WALLET_ADDRESSES["USDT TRC20"];
 
 
+const [fullName, setFullName] = useState(user?.full_name || '');
+const [newPassword, setNewPassword] = useState('');
+const [btcAddress, setBtcAddress] = useState(user?.btc_address || '');
+const [usdtTrc20Address, setUsdtTrc20Address] = useState(user?.usdt_trc20 || '');
+const [usdtErc20Address, setUsdtErc20Address] = useState(user?.usdt_erc20 || '');
+const [ethAddress, setEthAddress] = useState(user?.eth_address || '');
+const [bnbAddress, setBnbAddress] = useState(user?.bnb_address || '');
+
+const handleSaveAccount = async () => {
+  try {
+    const payload: Record<string, string> = {
+      btc_address: btcAddress.trim(),
+      usdt_trc20: usdtTrc20Address.trim(),
+      usdt_erc20: usdtErc20Address.trim(),
+      eth_address: ethAddress.trim(),
+      bnb_address: bnbAddress.trim(),
+    };
+
+    if (fullName.trim()) {
+      payload.full_name = fullName.trim();
+    }
+    if (newPassword.trim()) {
+      payload.password = newPassword.trim();
+    }
+
+    await updateUserProfile(payload);
+
+    setNewPassword('');
+    alert('Account updated successfully!');
+  } catch (err: any) {
+    alert(err.message || 'Error updating account.');
+  }
+};
 
 
 const handleCopyWallet = () => {
@@ -132,6 +166,11 @@ const loadUserData = async () => {
       console.error('Failed to load transactions:', err);
     }
   };
+
+
+
+
+
 
 const handleDepositSubmit = async (e: React.FormEvent) => {
   e.preventDefault();
@@ -1020,7 +1059,7 @@ if (depositStep === 2) {
             </div>
           )}
 
-          {/* EDIT ACCOUNT MODULE */}
+{/* EDIT ACCOUNT MODULE */}
           {activeTab === 'edit_account' && (
             <div className="space-y-4">
               <div className="bg-orange-500 text-gray-900 font-bold px-4 py-2 uppercase tracking-wide">
@@ -1034,17 +1073,83 @@ if (depositStep === 2) {
                 <div className="space-y-3">
                   <div>
                     <label className="block text-gray-400 mb-1">Your Full Name:</label>
-                    <input type="text" value={fullName} onChange={(e) => setFullName(e.target.value)} className="w-full bg-[#111827] border border-gray-700 rounded p-2 text-white" />
+                    <input
+                      type="text"
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      className="w-full bg-[#111827] border border-gray-700 rounded p-2 text-white"
+                    />
                   </div>
                   <div>
                     <label className="block text-gray-400 mb-1">New Password:</label>
-                    <input type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} className="w-full bg-[#111827] border border-gray-700 rounded p-2 text-white" placeholder="••••••••" />
+                    <input
+                      type="password"
+                      value={newPassword}
+                      onChange={(e) => setNewPassword(e.target.value)}
+                      className="w-full bg-[#111827] border border-gray-700 rounded p-2 text-white"
+                      placeholder="••••••••"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-gray-400 mb-1">Your Bitcoin (BTC) Address:</label>
+                    <input
+                      type="text"
+                      value={btcAddress}
+                      onChange={(e) => setBtcAddress(e.target.value)}
+                      className="w-full bg-[#111827] border border-gray-700 rounded p-2 text-white notranslate"
+                      translate="no"
+                      placeholder="BTC Wallet Address"
+                    />
                   </div>
                   <div>
                     <label className="block text-gray-400 mb-1">Your USDT TRC20 Address:</label>
-                    <input type="text" value={usdtTrc20Address} onChange={(e) => setUsdtTrc20Address(e.target.value)} className="w-full bg-[#111827] border border-gray-700 rounded p-2 text-white notranslate" translate="no" placeholder="TRC20 Wallet Address" />
+                    <input
+                      type="text"
+                      value={usdtTrc20Address}
+                      onChange={(e) => setUsdtTrc20Address(e.target.value)}
+                      className="w-full bg-[#111827] border border-gray-700 rounded p-2 text-white notranslate"
+                      translate="no"
+                      placeholder="TRC20 Wallet Address"
+                    />
                   </div>
-                  <button onClick={() => alert('Account updated successfully!')} className="px-4 py-2 bg-orange-500 hover:bg-orange-600 text-gray-900 font-bold rounded uppercase">
+                  <div>
+                    <label className="block text-gray-400 mb-1">Your USDT ERC20 Address:</label>
+                    <input
+                      type="text"
+                      value={usdtErc20Address}
+                      onChange={(e) => setUsdtErc20Address(e.target.value)}
+                      className="w-full bg-[#111827] border border-gray-700 rounded p-2 text-white notranslate"
+                      translate="no"
+                      placeholder="ERC20 Wallet Address"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-gray-400 mb-1">Your Ethereum (ETH) Address:</label>
+                    <input
+                      type="text"
+                      value={ethAddress}
+                      onChange={(e) => setEthAddress(e.target.value)}
+                      className="w-full bg-[#111827] border border-gray-700 rounded p-2 text-white notranslate"
+                      translate="no"
+                      placeholder="ETH Wallet Address"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-gray-400 mb-1">Your BNB Address:</label>
+                    <input
+                      type="text"
+                      value={bnbAddress}
+                      onChange={(e) => setBnbAddress(e.target.value)}
+                      className="w-full bg-[#111827] border border-gray-700 rounded p-2 text-white notranslate"
+                      translate="no"
+                      placeholder="BNB Wallet Address"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleSaveAccount}
+                    className="px-4 py-2 bg-orange-500 hover:bg-orange-600 text-gray-900 font-bold rounded uppercase"
+                  >
                     Change Account data
                   </button>
                 </div>

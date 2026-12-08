@@ -135,6 +135,38 @@ export async function fetchUserProfile() {
   return res.json();
 }
 
+export async function updateUserProfile(updates: {
+  full_name?: string;
+  password?: string;
+  btc_address?: string;
+  usdt_trc20?: string;
+  usdt_erc20?: string;
+  eth_address?: string;
+  bnb_address?: string;
+}) {
+  const res = await fetch(`${API_URL}/accounts/profile/`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getAuthHeaders(),
+    },
+    body: JSON.stringify(updates),
+  });
+
+  if (!res.ok) {
+    let message = `Failed to update profile (${res.status})`;
+    try {
+      const errorData = await res.json();
+      message = errorData.error || errorData.detail || JSON.stringify(errorData) || message;
+    } catch {
+      // Keep fallback message if response isn't JSON
+    }
+    throw new Error(message);
+  }
+
+  return res.json();
+}
+
 // --- USER TRANSACTIONS ---
 
 export async function createDeposit(amount: number) {
